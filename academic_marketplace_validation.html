@@ -1,0 +1,1329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Academic Casual Staffing Marketplace — Concept Validation</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --primary: #1e3a5f;
+            --secondary: #2d5f8b;
+            --accent: #e8745a;
+            --light: #f5f7fa;
+            --dark: #1a1a2e;
+            --text: #333344;
+            --text-light: #666677;
+            --border: #d0d5dd;
+            --success: #2d8a5e;
+            --warning: #c4812e;
+            --danger: #b54242;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: var(--dark);
+            color: var(--text);
+            overflow: hidden;
+        }
+        
+        .presentation {
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        
+        .slide-container {
+            width: 100%;
+            max-width: 1400px;
+            aspect-ratio: 1.414 / 1;
+            max-height: calc(100vh - 40px);
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+            overflow: hidden;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .slide {
+            width: 100%;
+            height: 100%;
+            padding: 48px 56px 80px;
+            display: none;
+            overflow-y: auto;
+            position: relative;
+            scrollbar-width: thin;
+            scrollbar-color: var(--border) transparent;
+        }
+        
+        .slide::-webkit-scrollbar {
+            width: 6px;
+        }
+        
+        .slide::-webkit-scrollbar-thumb {
+            background: var(--border);
+            border-radius: 3px;
+        }
+        
+        .slide.active {
+            display: block;
+        }
+        
+        .slide-header {
+            border-bottom: 3px solid var(--primary);
+            padding-bottom: 16px;
+            margin-bottom: 28px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+        }
+        
+        .slide-title {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary);
+            line-height: 1.2;
+        }
+        
+        .slide-subtitle {
+            font-size: 0.95rem;
+            color: var(--text-light);
+            margin-top: 4px;
+        }
+        
+        .slide-number {
+            font-size: 0.85rem;
+            color: var(--text-light);
+            font-weight: 600;
+        }
+        
+        h3 {
+            color: var(--primary);
+            font-size: 1.15rem;
+            margin: 20px 0 10px 0;
+            font-weight: 600;
+        }
+        
+        h4 {
+            color: var(--secondary);
+            font-size: 1rem;
+            margin: 14px 0 8px 0;
+            font-weight: 600;
+        }
+        
+        p, li {
+            font-size: 0.88rem;
+            line-height: 1.55;
+            color: var(--text);
+        }
+        
+        ul, ol {
+            margin-left: 20px;
+            margin-bottom: 12px;
+        }
+        
+        li {
+            margin-bottom: 4px;
+        }
+        
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 28px;
+        }
+        
+        .grid-3 {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 20px;
+        }
+        
+        .grid-4 {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr 1fr;
+            gap: 16px;
+        }
+        
+        .card {
+            background: var(--light);
+            border-radius: 6px;
+            padding: 16px;
+            border-left: 4px solid var(--secondary);
+        }
+        
+        .card-accent {
+            border-left-color: var(--accent);
+        }
+        
+        .card-success {
+            border-left-color: var(--success);
+        }
+        
+        .card-warning {
+            border-left-color: var(--warning);
+        }
+        
+        .card-danger {
+            border-left-color: var(--danger);
+        }
+        
+        .stat-box {
+            text-align: center;
+            padding: 16px;
+            background: var(--light);
+            border-radius: 6px;
+        }
+        
+        .stat-number {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+            display: block;
+        }
+        
+        .stat-label {
+            font-size: 0.8rem;
+            color: var(--text-light);
+            margin-top: 4px;
+        }
+        
+        .highlight-box {
+            background: var(--primary);
+            color: white;
+            padding: 16px 20px;
+            border-radius: 6px;
+            margin: 16px 0;
+        }
+        
+        .highlight-box p, .highlight-box li {
+            color: rgba(255,255,255,0.95);
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.82rem;
+            margin: 12px 0;
+        }
+        
+        th {
+            background: var(--primary);
+            color: white;
+            padding: 10px 12px;
+            text-align: left;
+            font-weight: 600;
+        }
+        
+        td {
+            padding: 8px 12px;
+            border-bottom: 1px solid var(--border);
+        }
+        
+        tr:nth-child(even) {
+            background: var(--light);
+        }
+        
+        .tag {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-right: 6px;
+            margin-bottom: 4px;
+        }
+        
+        .tag-primary {
+            background: #dbeafe;
+            color: var(--primary);
+        }
+        
+        .tag-success {
+            background: #d1fae5;
+            color: var(--success);
+        }
+        
+        .tag-warning {
+            background: #fef3c7;
+            color: var(--warning);
+        }
+        
+        .tag-danger {
+            background: #fee2e2;
+            color: var(--danger);
+        }
+        
+        .canvas-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            grid-template-rows: 1fr 1fr 1fr;
+            gap: 10px;
+            height: calc(100% - 100px);
+        }
+        
+        .canvas-box {
+            background: var(--light);
+            border-radius: 6px;
+            padding: 12px;
+            border-top: 3px solid var(--secondary);
+            overflow-y: auto;
+        }
+        
+        .canvas-box h4 {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 8px;
+            color: var(--primary);
+        }
+        
+        .canvas-box p, .canvas-box li {
+            font-size: 0.78rem;
+            line-height: 1.45;
+        }
+        
+        .canvas-box ul {
+            margin-left: 14px;
+        }
+        
+        .slide.cover {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+        }
+        
+        .slide.active.cover {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+        
+        .cover h1 {
+            font-size: 3.2rem;
+            font-weight: 700;
+            margin-bottom: 16px;
+            line-height: 1.15;
+        }
+        
+        .cover p {
+            font-size: 1.25rem;
+            opacity: 0.9;
+            margin-bottom: 32px;
+            color: rgba(255,255,255,0.95);
+        }
+        
+        .cover-tags {
+            margin-top: 24px;
+        }
+        
+        .cover-meta {
+            font-size: 0.9rem;
+            opacity: 0.8;
+            margin-top: 40px;
+        }
+        
+        .cover-date {
+            margin-top: 12px;
+            font-size: 0.8rem;
+        }
+        
+        .navigation {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(255,255,255,0.95);
+            border-top: 1px solid var(--border);
+            padding: 12px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            backdrop-filter: blur(4px);
+        }
+        
+        .nav-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            font-weight: 600;
+            transition: background 0.2s, transform 0.1s;
+        }
+        
+        .nav-btn:hover:not(:disabled) {
+            background: var(--secondary);
+        }
+        
+        .nav-btn:active:not(:disabled) {
+            transform: translateY(1px);
+        }
+        
+        .nav-btn:focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: 2px;
+        }
+        
+        .nav-btn:disabled {
+            background: var(--border);
+            cursor: not-allowed;
+            opacity: 0.7;
+        }
+        
+        .slide-dots {
+            display: flex;
+            gap: 6px;
+        }
+        
+        .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--border);
+            cursor: pointer;
+            transition: background 0.2s, transform 0.2s;
+            border: none;
+            padding: 0;
+        }
+        
+        .dot:hover {
+            transform: scale(1.2);
+        }
+        
+        .dot.active {
+            background: var(--primary);
+        }
+        
+        .dot:focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: 2px;
+        }
+        
+        .footnote {
+            font-size: 0.72rem;
+            color: var(--text-light);
+            margin-top: 8px;
+            font-style: italic;
+        }
+        
+        .risk-matrix {
+            display: grid;
+            grid-template-columns: 1fr 3fr 1fr;
+            gap: 8px;
+            font-size: 0.82rem;
+            margin: 12px 0;
+        }
+        
+        .risk-header {
+            font-weight: 600;
+            color: var(--primary);
+            padding: 6px;
+            background: var(--light);
+            border-radius: 4px;
+        }
+        
+        .risk-item {
+            padding: 6px;
+            border-bottom: 1px solid var(--border);
+        }
+        
+        .risk-high { color: var(--danger); font-weight: 600; }
+        .risk-medium { color: var(--warning); font-weight: 600; }
+        .risk-low { color: var(--success); font-weight: 600; }
+        
+        @media print {
+            body {
+                background: white;
+                overflow: visible;
+            }
+            .presentation {
+                height: auto;
+                padding: 0;
+            }
+            .slide-container {
+                box-shadow: none;
+                border-radius: 0;
+                max-height: none;
+                aspect-ratio: auto;
+            }
+            .navigation {
+                display: none;
+            }
+            .slide {
+                display: block !important;
+                page-break-after: always;
+                overflow: visible;
+                height: auto;
+                min-height: 100vh;
+                padding-bottom: 48px;
+            }
+            .slide.active.cover {
+                display: flex !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="presentation" role="region" aria-label="Presentation">
+        <div class="slide-container" aria-live="polite" aria-atomic="true">
+            
+            <!-- SLIDE 1: COVER -->
+            <div class="slide active cover" aria-label="Slide 1 of 10: Cover">
+                <h1>Academic Casual Staffing<br>Marketplace</h1>
+                <p>Concept Validation &amp; Lean Startup Analysis</p>
+                <div class="cover-tags">
+                    <span class="tag tag-success">Australia-First</span>
+                    <span class="tag tag-primary">Compliance-First</span>
+                    <span class="tag tag-warning">Platform Model</span>
+                </div>
+                <div class="cover-meta">
+                    <p>Target: University of Sydney Beachhead | Free to Course Convenors</p>
+                    <p>Credential Verification via My eQuals | Sighting, Not Storage</p>
+                    <p class="cover-date">31 May 2026</p>
+                </div>
+            </div>
+            
+            <!-- SLIDE 2: EXECUTIVE SUMMARY -->
+            <div class="slide" aria-label="Slide 2 of 10: Executive Summary">
+                <div class="slide-header">
+                    <div>
+                        <div class="slide-title">Executive Summary</div>
+                        <div class="slide-subtitle">The Problem, Opportunity &amp; Proposition</div>
+                    </div>
+                    <div class="slide-number">02 / 10</div>
+                </div>
+                
+                <div class="grid-2">
+                    <div>
+                        <h3>The Problem</h3>
+                        <p>Australian universities rely on <strong>19,400+ casual FTE staff</strong> (13.3% of workforce), with 55% of Level A academics employed casually. Course convenors face a systemic "Thursday afternoon, Monday hole" problem — urgent staffing gaps with no fast, compliant way to fill them.</p>
+                        
+                        <h3>The Crisis</h3>
+                        <p>The sector is in compliance meltdown:</p>
+                        <ul>
+                            <li><strong>$382M+</strong> identified wage underpayments across Australian universities</li>
+                            <li>University of Sydney: <strong>$23M</strong> wage theft, 14,727 staff affected</li>
+                            <li>University of Melbourne: <strong>$72M</strong> underpayment bill</li>
+                            <li>Fair Work Ombudsman has <strong>18 active investigations</strong> into universities</li>
+                        </ul>
+                        
+                        <h3>The Root Cause</h3>
+                        <p>Decentralised hiring, manual processes, poor payroll systems, and fundamental misinterpretation of enterprise agreements and award conditions — especially "associated working time" and marking duties.</p>
+                    </div>
+                    <div>
+                        <h3>The Opportunity</h3>
+                        <div class="highlight-box">
+                            <p style="font-size: 1rem; font-weight: 600; margin-bottom: 8px;">A trust-first marketplace connecting verified casual academics to course convenors who need to fill gaps fast — with compliance built in, not bolted on.</p>
+                        </div>
+                        
+                        <h3>Target User</h3>
+                        <p><strong>Primary:</strong> Course convenors and research supervisors at Australian universities who have an immediate staffing need and no time to navigate HR bureaucracy.</p>
+                        <p><strong>Secondary:</strong> Casual academics (Level A/B) seeking transparent, dignified work opportunities with verified credential portability.</p>
+                        
+                        <h3>Secret Sauce</h3>
+                        <p><strong>Portable Credential Attestation:</strong> Integration with <strong>My eQuals</strong> (used by every Australian public university) to verify academic credentials without storing them. The platform "sights" and attests; it never holds transcripts.</p>
+                        
+                        <h3>Business Model</h3>
+                        <p><strong>Free to course convenors.</strong> Revenue from university SaaS subscription (tiered by institution size) + optional transaction fees for premium features (urgent fills, advanced matching).</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- SLIDE 3: MARKET SIZE & VALIDATION -->
+            <div class="slide" aria-label="Slide 3 of 10: Market Size and Validation">
+                <div class="slide-header">
+                    <div>
+                        <div class="slide-title">Market Size &amp; Validation</div>
+                        <div class="slide-subtitle">Australian Higher Education Casual Employment Data</div>
+                    </div>
+                    <div class="slide-number">03 / 10</div>
+                </div>
+                
+                <div class="grid-4" style="margin-bottom: 24px;">
+                    <div class="stat-box">
+                        <span class="stat-number">19,402</span>
+                        <div class="stat-label">Casual Staff FTE (2025)</div>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-number">13.3%</span>
+                        <div class="stat-label">Of Total University Workforce</div>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-number">55%</span>
+                        <div class="stat-label">Level A Academics Are Casual</div>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-number">5,000</span>
+                        <div class="stat-label">USyd Casuals/Month (2,680 FTE)</div>
+                    </div>
+                </div>
+                
+                <div class="grid-2">
+                    <div>
+                        <h3>National Casual Staff Trends</h3>
+                        <table>
+                            <tr>
+                                <th>Year</th>
+                                <th>Casual FTE</th>
+                                <th>% of Total</th>
+                                <th>Trend</th>
+                            </tr>
+                            <tr><td>2019</td><td>24,350</td><td>17.8%</td><td style="color: var(--danger)">▲ Peak</td></tr>
+                            <tr><td>2021</td><td>20,092</td><td>15.6%</td><td>▼ COVID drop</td></tr>
+                            <tr><td>2023</td><td>19,603</td><td>14.4%</td><td>▼ Declining</td></tr>
+                            <tr><td>2024</td><td>20,016</td><td>14.0%</td><td>→ Stable</td></tr>
+                            <tr><td>2025</td><td>19,402</td><td>13.3%</td><td style="color: var(--success)">▼ Reform impact</td></tr>
+                        </table>
+                        <p class="footnote">Source: Australian Government Department of Education, Higher Education Staff Statistics 2025</p>
+                        
+                        <h3 style="margin-top: 20px;">Key Insight: The Paradox</h3>
+                        <div class="card card-warning">
+                            <p><strong>Casual numbers are declining due to industrial reforms — but urgency and compliance risk are increasing.</strong> Universities are under pressure to reduce casualisation (USyd committed to 20% reduction) while still needing flexible staffing. This creates demand for <em>faster, compliant</em> casual hiring — not more casual hiring.</p>
+                        </div>
+                    </div>
+                    <div>
+                        <h3>Wage Theft: The Burning Platform</h3>
+                        <table>
+                            <tr>
+                                <th>University</th>
+                                <th>Underpayment</th>
+                                <th>Staff Affected</th>
+                            </tr>
+                            <tr><td>University of Melbourne</td><td>$72M</td><td>25,000+</td></tr>
+                            <tr><td>University of Sydney</td><td>$23M</td><td>14,727</td></tr>
+                            <tr><td>Monash University</td><td>$10M+</td><td>2,777</td></tr>
+                            <tr><td>La Trobe University</td><td>$10.8M</td><td>6,700</td></tr>
+                            <tr><td>Griffith University</td><td>$8.3M</td><td>5,457</td></tr>
+                            <tr><td>UOW</td><td>$6.6M</td><td>5,340</td></tr>
+                        </table>
+                        <p class="footnote">Source: Fair Work Ombudsman Enforceable Undertakings 2024-2025; NTEU Public Universities Wage Theft Report</p>
+                        
+                        <h3 style="margin-top: 20px;">Why This Validates the Concept</h3>
+                        <ul>
+                            <li>Universities are desperate for <strong>compliance tools</strong> that reduce wage theft risk</li>
+                            <li>The FWO has made universities a <strong>top priority</strong> — 18 active investigations</li>
+                            <li>Course convenors need <strong>pre-verified</strong>, correctly classified candidates</li>
+                            <li>Automated award interpretation removes the #1 cause of underpayment: <strong>misclassification</strong></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- SLIDE 4: LEGAL FRAMEWORK -->
+            <div class="slide" aria-label="Slide 4 of 10: Legal Framework and Compliance">
+                <div class="slide-header">
+                    <div>
+                        <div class="slide-title">Legal Framework &amp; Compliance</div>
+                        <div class="slide-subtitle">Australian Federal, State &amp; Industrial Law</div>
+                    </div>
+                    <div class="slide-number">04 / 10</div>
+                </div>
+                
+                <div class="grid-2">
+                    <div>
+                        <h3>Commonwealth Legislation</h3>
+                        <div class="card">
+                            <h4>Fair Work Act 2009 (Cth)</h4>
+                            <p><strong>Sect 15A (from Aug 2024):</strong> New statutory definition of "casual employee" — requires absence of "firm advance commitment to continuing and indefinite work." Critically, <strong>academic staff covered by Higher Education Awards cannot be engaged as casuals on fixed-term contracts</strong>.</p>
+                        </div>
+                        <div class="card">
+                            <h4>Higher Education Industry Awards 2020</h4>
+                            <p><strong>Academic Staff Award (MA000006):</strong> Governs casual pay rates for lecturing, tutoring, marking. April 2026 Full Federal Court decision confirmed marking is <strong>not</strong> included in "associated working time" — must be paid separately.</p>
+                            <p style="margin-top: 6px; font-size: 0.8rem;"><strong>Key rates (July 2025):</strong> Lecture $166.10/hr | Tutorial $129.60/hr | Marking $43.17-$55.36/hr | All include 25% casual loading</p>
+                        </div>
+                        <div class="card card-warning">
+                            <h4>Closing Loopholes No. 2 Act 2024</h4>
+                            <p>Introduces <strong>"digital labour platform"</strong> definition (s 15L). A platform that arranges labour services and processes payments may be regulated. <strong>Critical:</strong> Design must distinguish from "labour hire" to avoid licensing obligations.</p>
+                        </div>
+                        <div class="card">
+                            <h4>Privacy Act 1988 (Cth)</h4>
+                            <p>Platform must comply with APPs. The "don't store credentials" architecture is a privacy <em>asset</em> — minimises data breach risk and simplifies compliance.</p>
+                        </div>
+                    </div>
+                    <div>
+                        <h3>State Legislation: The Labour Hire Trap</h3>
+                        <div class="card card-danger">
+                            <h4>Labour Hire Licensing Schemes</h4>
+                            <p><strong>Queensland, Victoria, South Australia</strong> require labour hire providers to hold licences. Maximum penalties: <strong>3 years imprisonment + $400K+ fines</strong> for unlicensed operation.</p>
+                            <p style="margin-top: 6px;"><strong>Definition:</strong> "Supplying a worker to another person to perform work" + paying the worker. NSW, WA, Tasmania, ACT, NT currently have no licensing.</p>
+                        </div>
+                        
+                        <h3>Platform vs. Labour Hire: The Critical Distinction</h3>
+                        <table>
+                            <tr>
+                                <th>Factor</th>
+                                <th>Labour Hire</th>
+                                <th>Our Platform</th>
+                            </tr>
+                            <tr>
+                                <td>Employment relationship</td>
+                                <td>Platform employs worker</td>
+                                <td style="color: var(--success)"><strong>University employs worker</strong></td>
+                            </tr>
+                            <tr>
+                                <td>Payment flow</td>
+                                <td>Platform pays worker</td>
+                                <td style="color: var(--success)"><strong>University pays worker</strong></td>
+                            </tr>
+                            <tr>
+                                <td>Superannuation</td>
+                                <td>Platform liable</td>
+                                <td style="color: var(--success)"><strong>University liable</strong></td>
+                            </tr>
+                            <tr>
+                                <td>Contract terms</td>
+                                <td>Platform sets rates</td>
+                                <td style="color: var(--success)"><strong>Award/EA applies</strong></td>
+                            </tr>
+                        </table>
+                        
+                        <div class="highlight-box" style="margin-top: 16px;">
+                            <p style="font-weight: 600; margin-bottom: 6px;">Legal Safeguard: Pure Marketplace Model</p>
+                            <p>The platform must never employ, pay, or supervise academics. It connects parties, verifies credentials, facilitates contracts under the university's EA/award, and provides compliance tools. This is a <strong>referral marketplace</strong> — analogous to LinkedIn or Seek — not labour hire.</p>
+                        </div>
+                        
+                        <h3>Other Legal Considerations</h3>
+                        <ul>
+                            <li><strong>Competition &amp; Consumer Act:</strong> No price-fixing; universities set own rates within award minima</li>
+                            <li><strong>Work Health &amp; Safety:</strong> Platform duty of care for user safety; university retains workplace WHS obligations</li>
+                            <li><strong>Anti-Discrimination:</strong> Algorithmic matching must not embed bias; regular auditing required</li>
+                            <li><strong>Copyright:</strong> Teaching materials IP remains with creator; platform hosts no content</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- SLIDE 5: CASE LAW & PRECEDENTS -->
+            <div class="slide" aria-label="Slide 5 of 10: Case Law and Regulatory Precedents">
+                <div class="slide-header">
+                    <div>
+                        <div class="slide-title">Case Law &amp; Regulatory Precedents</div>
+                        <div class="slide-subtitle">Key Decisions Shaping the Compliance Landscape</div>
+                    </div>
+                    <div class="slide-number">05 / 10</div>
+                </div>
+                
+                <div class="grid-2">
+                    <div>
+                        <h3>Landmark Cases</h3>
+                        
+                        <div class="card card-danger">
+                            <h4>WorkPac Pty Ltd v Rossato [2020] HCA 23</h4>
+                            <p>The High Court established that casual employment classification depends on <strong>contractual terms at engagement</strong>, not subsequent conduct. However, the 2024 amendments reversed this — now the "practical reality" of the relationship matters. This increases compliance risk for universities using rolling casual engagements.</p>
+                        </div>
+                        
+                        <div class="card card-warning">
+                            <h4>Fair Work Ombudsman v Torrens University [2026]</h4>
+                            <p>Full Federal Court held that <strong>marking is not included in "associated working time"</strong> under the Higher Education Award. Universities must pay separate marking rates. This is the most common cause of underpayment — and the platform's automated rate engine directly addresses it.</p>
+                        </div>
+                        
+                        <div class="card">
+                            <h4>Skene v WorkPac [2018] FCAFC 131</h4>
+                            <p>Full Federal Court confirmed casual employees with <strong>regular, predictable patterns</strong> of work may be entitled to permanent benefits (annual leave). This created "double-dipping" risk until the 2024 amendments introduced offset mechanisms.</p>
+                        </div>
+                        
+                        <div class="card">
+                            <h4>Fair Work Ombudsman v University of Melbourne [2024]</h4>
+                            <p>FWO secured penalties against UniMelb for adverse action against casual academics who raised underpayment concerns. Universities cannot retaliate against staff asserting award rights.</p>
+                        </div>
+                    </div>
+                    <div>
+                        <h3>Regulatory Actions &amp; Enforceable Undertakings</h3>
+                        
+                        <h4>Common Patterns in FWO Findings</h4>
+                        <ol>
+                            <li><strong>Misclassification of duties:</strong> Paying tutorial rates for lecture work; not applying doctoral qualification premiums</li>
+                            <li><strong>Associated working time errors:</strong> Not paying for preparation, consultation, or student contact outside class hours</li>
+                            <li><strong>Marking underpayment:</strong> Bundling marking into lecture/tutorial rates; not paying standard marking rate ($43.17-$55.36/hr)</li>
+                            <li><strong>Minimum engagement breaches:</strong> Not paying 2-hour minimum when casuals required on campus</li>
+                            <li><strong>Superannuation underpayment:</strong> Incorrectly calculating ordinary time earnings for casual loading</li>
+                        </ol>
+                        
+                        <h3 style="margin-top: 20px;">Implications for Platform Design</h3>
+                        <div class="highlight-box">
+                            <ul style="margin-left: 18px;">
+                                <li><strong>Rate engine must be award-aware:</strong> Every role matched to correct classification, activity type, and qualification level</li>
+                                <li><strong>Time capture must be granular:</strong> Separate tracking for delivery, preparation, marking, consultation</li>
+                                <li><strong>Contract templates must be jurisdiction-specific:</strong> NSW university = NSW law + federal award + university EA</li>
+                                <li><strong>Audit trail is non-negotiable:</strong> Every decision logged for FWO/TEQSA inspection</li>
+                            </ul>
+                        </div>
+                        
+                        <h3 style="margin-top: 20px;">TEQSA &amp; Governance Pressure</h3>
+                        <p>The Senate Education and Employment Committee's 2025 report on university governance directly linked wage compliance to <strong>institutional accreditation</strong>. TEQSA is embedding workforce governance into the Higher Education Standards Framework. Compliance tools are becoming a <strong>licence-to-operate</strong> issue.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- SLIDE 6: LEAN CANVAS -->
+            <div class="slide" aria-label="Slide 6 of 10: Lean Startup Canvas">
+                <div class="slide-header">
+                    <div>
+                        <div class="slide-title">Lean Startup Canvas</div>
+                        <div class="slide-subtitle">Ash Maurya's 9-Block Business Model Validation</div>
+                    </div>
+                    <div class="slide-number">06 / 10</div>
+                </div>
+                
+                <div class="canvas-grid">
+                    <!-- Row 1 -->
+                    <div class="canvas-box" style="grid-column: 1; grid-row: 1;">
+                        <h4>Problem</h4>
+                        <ul>
+                            <li>Course convenors can't fill casual academic gaps fast (&lt;48 hrs) compliantly</li>
+                            <li>Casual academics face income insecurity, credential re-verification burden, opaque opportunities</li>
+                            <li>Universities have systemic wage theft exposure ($382M+ sector-wide) from misclassification and manual processes</li>
+                        </ul>
+                        <p style="margin-top: 8px;"><strong>Existing alternatives:</strong> Internal HR portals (slow), email networks (unreliable), word of mouth (non-compliant), labour hire (expensive, licensing risk)</p>
+                    </div>
+                    <div class="canvas-box" style="grid-column: 2; grid-row: 1;">
+                        <h4>Solution</h4>
+                        <ul>
+                            <li><strong>Smart matching engine:</strong> AI-powered matching by subject, availability, credentials</li>
+                            <li><strong>Credential attestation:</strong> My eQuals integration — sight, verify, don't store</li>
+                            <li><strong>Compliance autopilot:</strong> Award-aware rate calculation, auto-generated EA-compliant contracts</li>
+                            <li><strong>Urgent fill flag:</strong> &lt;48 hour placements with pre-verified candidate pool</li>
+                        </ul>
+                    </div>
+                    <div class="canvas-box" style="grid-column: 3; grid-row: 1;">
+                        <h4>Unique Value Proposition</h4>
+                        <p style="font-weight: 600; color: var(--primary); margin-bottom: 8px;">"Fill your academic gap by Monday — compliantly, with verified candidates, zero HR delay."</p>
+                        <ul>
+                            <li>For convenors: Speed + compliance confidence</li>
+                            <li>For casuals: Transparent opportunities + credential portability</li>
+                            <li>For universities: Reduced wage theft risk + audit trail</li>
+                        </ul>
+                        <p style="margin-top: 8px;"><strong>High-level concept:</strong> "Seek.com meets Deputy.com for academic casuals — with a compliance engine built in."</p>
+                    </div>
+                    
+                    <!-- Row 2 -->
+                    <div class="canvas-box" style="grid-column: 1; grid-row: 2;">
+                        <h4>Unfair Advantage</h4>
+                        <ul>
+                            <li>Founder relationships at USyd (beachhead access)</li>
+                            <li>First-mover in Australian academic vertical (no dedicated marketplace exists)</li>
+                            <li>My eQuals integration moat (established trust infrastructure)</li>
+                            <li>Compliance IP: Award interpretation engine is defensible, hard to replicate</li>
+                        </ul>
+                    </div>
+                    <div class="canvas-box" style="grid-column: 2; grid-row: 2;">
+                        <h4>Customer Segments</h4>
+                        <p><strong>Early adopters:</strong></p>
+                        <ul>
+                            <li>Course convenors at Go8 universities with high casual reliance</li>
+                            <li>Research supervisors needing RA/technical support</li>
+                            <li>Early-career academics (PhD candidates, postdocs) seeking sessional work</li>
+                        </ul>
+                        <p style="margin-top: 6px;"><strong>Beachhead:</strong> University of Sydney (5,000 casuals/month, $23M EU, strong de-casualisation mandate creating urgency)</p>
+                    </div>
+                    <div class="canvas-box" style="grid-column: 3; grid-row: 2;">
+                        <h4>Key Metrics</h4>
+                        <ul>
+                            <li><strong>Acquisition:</strong> Convenor signups, academic profile completions</li>
+                            <li><strong>Activation:</strong> First job posting, first application</li>
+                            <li><strong>Retention:</strong> Repeat placements per convenor, re-engagement rate per academic</li>
+                            <li><strong>Revenue:</strong> SaaS MRR, transaction fee revenue</li>
+                            <li><strong>Compliance:</strong> Zero FWO referrals, 100% award-compliant contracts</li>
+                        </ul>
+                    </div>
+                    
+                    <!-- Row 3 -->
+                    <div class="canvas-box" style="grid-column: 1; grid-row: 3;">
+                        <h4>Channels</h4>
+                        <ul>
+                            <li><strong>Direct sales:</strong> Founder network at USyd, NTEU partnerships</li>
+                            <li><strong>Inbound:</strong> Content marketing on casual employment compliance, SEO for "casual academic jobs"</li>
+                            <li><strong>Referral:</strong> Word of mouth among course convenors; PhD student networks</li>
+                            <li><strong>Partners:</strong> University HR departments (not as gatekeepers, as compliance allies)</li>
+                        </ul>
+                    </div>
+                    <div class="canvas-box" style="grid-column: 2; grid-row: 3;">
+                        <h4>Cost Structure</h4>
+                        <ul>
+                            <li><strong>Fixed:</strong> Platform development (rate engine, matching, My eQuals API), legal/compliance advisory, AWS/hosting</li>
+                            <li><strong>Variable:</strong> Credential verification API costs, customer success per university onboarding, sales commission</li>
+                            <li><strong>One-time:</strong> Award interpretation legal work (can amortise across universities)</li>
+                        </ul>
+                    </div>
+                    <div class="canvas-box" style="grid-column: 3; grid-row: 3;">
+                        <h4>Revenue Streams</h4>
+                        <ul>
+                            <li><strong>University SaaS subscription:</strong> $15K-$50K/year tiered by FTE/student numbers</li>
+                            <li><strong>Premium features:</strong> Urgent fill surcharges ($200/placement), advanced analytics, API access</li>
+                            <li><strong>Optional:</strong> Credential verification service for non-My eQuals holders</li>
+                            <li><strong>Future:</strong> Payroll processing (high compliance burden = high willingness to pay)</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- SLIDE 7: BUSINESS PLAN ONE-PAGER -->
+            <div class="slide" aria-label="Slide 7 of 10: Business Plan One-Pager">
+                <div class="slide-header">
+                    <div>
+                        <div class="slide-title">Business Plan One-Pager</div>
+                        <div class="slide-subtitle">Atlassian-Style Strategic Summary</div>
+                    </div>
+                    <div class="slide-number">07 / 10</div>
+                </div>
+                
+                <div class="grid-2" style="gap: 32px;">
+                    <div>
+                        <div class="highlight-box" style="margin-bottom: 20px;">
+                            <p style="font-size: 1.1rem; font-weight: 600;">Academic Casual Staffing Marketplace</p>
+                            <p style="opacity: 0.9;">A compliance-first platform connecting verified casual academics to Australian university course convenors who need to fill staffing gaps fast.</p>
+                        </div>
+                        
+                        <h3>Problem Statement</h3>
+                        <p>Australian universities employ 19,400+ casual FTE staff. Course convenors routinely face urgent staffing needs (sick leave, demand spikes, semester transitions) but lack a fast, compliant way to source verified candidates. Meanwhile, $382M+ in wage underpayments has exposed systemic compliance failure — misclassification, unpaid marking, and "associated working time" errors are endemic.</p>
+                        
+                        <h3>Solution</h3>
+                        <ul>
+                            <li><strong>Free marketplace</strong> for course convenors to post needs and receive pre-verified candidate matches within hours</li>
+                            <li><strong>Credential attestation</strong> via My eQuals integration — verify once, use across institutions, never store sensitive data</li>
+                            <li><strong>Compliance engine</strong> that auto-calculates correct award/EA pay rates and generates compliant contracts</li>
+                            <li><strong>Audit trail</strong> for every placement, protecting universities in FWO/TEQSA inspections</li>
+                        </ul>
+                        
+                        <h3>Market Opportunity</h3>
+                        <div class="grid-3" style="margin-top: 12px;">
+                            <div class="stat-box">
+                                <span class="stat-number">$1.2B+</span>
+                                <div class="stat-label">Annual casual academic labour spend (est.)</div>
+                            </div>
+                            <div class="stat-box">
+                                <span class="stat-number">43</span>
+                                <div class="stat-label">Australian universities (Table A &amp; B)</div>
+                            </div>
+                            <div class="stat-box">
+                                <span class="stat-number">55%</span>
+                                <div class="stat-label">Level A academics are casual</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        <h3>Competitive Advantage</h3>
+                        <table>
+                            <tr>
+                                <th>Competitor</th>
+                                <th>Gap We Fill</th>
+                            </tr>
+                            <tr><td>nimbus / TechnologyOne</td><td>WFM + compliance but no external talent marketplace</td></tr>
+                            <tr><td>LinkedIn / Seek</td><td>Generalist; no academic-specific compliance or credential verification</td></tr>
+                            <tr><td>Internal HR portals</td><td>Slow, single-institution, no network effects</td></tr>
+                            <tr><td>Labour hire agencies</td><td>Expensive, licensing burden, employer liability</td></tr>
+                        </table>
+                        
+                        <h3 style="margin-top: 20px;">Business Model</h3>
+                        <p><strong>Freemium for convenors;</strong> university-funded SaaS subscription.</p>
+                        <ul>
+                            <li><strong>Basic ($15K/year):</strong> Posting + matching + credential verification</li>
+                            <li><strong>Professional ($30K/year):</strong> + compliance engine + contract generation</li>
+                            <li><strong>Enterprise ($50K+/year):</strong> + analytics + API + SSO + dedicated support</li>
+                        </ul>
+                        <p style="margin-top: 6px;">Premium add-ons: urgent fill surcharge ($200), advanced matching, workforce analytics.</p>
+                        
+                        <h3 style="margin-top: 20px;">Go-to-Market</h3>
+                        <ol>
+                            <li><strong>Phase 1 (Months 1-6):</strong> USyd pilot with 3-5 champion convenors. 100 academic profiles. Validate matching + compliance engine.</li>
+                            <li><strong>Phase 2 (Months 6-12):</strong> Expand to 5 Go8 universities. 1,000 academics. Prove unit economics.</li>
+                            <li><strong>Phase 3 (Year 2):</strong> National coverage. 20+ universities. Add research support + admin roles.</li>
+                        </ol>
+                        
+                        <h3 style="margin-top: 20px;">Financial Highlights (Projected)</h3>
+                        <table>
+                            <tr>
+                                <th>Metric</th>
+                                <th>Year 1</th>
+                                <th>Year 2</th>
+                                <th>Year 3</th>
+                            </tr>
+                            <tr><td>Universities</td><td>3</td><td>15</td><td>40</td></tr>
+                            <tr><td>SaaS Revenue</td><td>$75K</td><td>$450K</td><td>$1.4M</td></tr>
+                            <tr><td>Premium Revenue</td><td>$15K</td><td>$120K</td><td>$400K</td></tr>
+                            <tr><td>Total Revenue</td><td>$90K</td><td>$570K</td><td>$1.8M</td></tr>
+                        </table>
+                        <p class="footnote">Assumes average $25K subscription + 20% premium attach rate</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- SLIDE 8: OPERATING MODEL & RISKS -->
+            <div class="slide" aria-label="Slide 8 of 10: Operating Model and Risk Framework">
+                <div class="slide-header">
+                    <div>
+                        <div class="slide-title">Operating Model &amp; Risk Framework</div>
+                        <div class="slide-subtitle">How We Execute &amp; What Could Kill Us</div>
+                    </div>
+                    <div class="slide-number">08 / 10</div>
+                </div>
+                
+                <div class="grid-2">
+                    <div>
+                        <h3>Operating Model: Platform, Not Provider</h3>
+                        <div class="card card-success">
+                            <h4>We Are a Technology Company</h4>
+                            <p>We build software that connects universities and academics. We do not employ, pay, or supervise workers. This is the <strong>critical architectural decision</strong> that keeps us out of labour hire licensing and employment law liability.</p>
+                        </div>
+                        
+                        <h4>Key Processes</h4>
+                        <table>
+                            <tr>
+                                <th>Process</th>
+                                <th>Owner</th>
+                                <th>Key Activity</th>
+                            </tr>
+                            <tr><td>Credential verification</td><td>Platform + My eQuals</td><td>Sight, hash, attest. No storage.</td></tr>
+                            <tr><td>Matching</td><td>Platform AI</td><td>Subject + availability + credential fit</td></tr>
+                            <tr><td>Rate calculation</td><td>Platform engine</td><td>Award/EA-aware, jurisdiction-specific</td></tr>
+                            <tr><td>Contract generation</td><td>Platform</td><td>Template + university EA terms</td></tr>
+                            <tr><td>Payment</td><td>University payroll</td><td>Direct to academic; platform never touches funds</td></tr>
+                            <tr><td>Dispute resolution</td><td>University HR</td><td>Platform provides audit trail only</td></tr>
+                        </table>
+                        
+                        <h3 style="margin-top: 20px;">Technology Stack (MVP)</h3>
+                        <ul>
+                            <li><strong>Backend:</strong> Node.js/Python on AWS (Sydney region for data sovereignty)</li>
+                            <li><strong>Database:</strong> PostgreSQL — credential hashes only, no PII beyond profile</li>
+                            <li><strong>Matching:</strong> Elasticsearch + basic ML for subject taxonomy matching</li>
+                            <li><strong>Compliance:</strong> Rules engine (Drools/Camunda) for award interpretation</li>
+                            <li><strong>Credentials:</strong> My eQuals API integration for verification</li>
+                            <li><strong>Contracts:</strong> DocuSign/HelloSign API for e-signature</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3>Risk Register</h3>
+                        <div class="risk-matrix">
+                            <div class="risk-header">Risk</div>
+                            <div class="risk-header">Mitigation</div>
+                            <div class="risk-header">Severity</div>
+                            
+                            <div class="risk-item">Labour hire reclassification</div>
+                            <div class="risk-item">Pure marketplace model; legal opinion; no payment processing</div>
+                            <div class="risk-item risk-high">HIGH</div>
+                            
+                            <div class="risk-item">Award interpretation error</div>
+                            <div class="risk-item">Partner with industrial law firm; conservative rate calculation; clear disclaimers</div>
+                            <div class="risk-item risk-high">HIGH</div>
+                            
+                            <div class="risk-item">University adoption inertia</div>
+                            <div class="risk-item">Free to convenors; champion program; compliance sell (not convenience sell)</div>
+                            <div class="risk-item risk-medium">MEDIUM</div>
+                            
+                            <div class="risk-item">Two-sided marketplace cold start</div>
+                            <div class="risk-item">Seed academic profiles from PhD networks; incentivise early adopters</div>
+                            <div class="risk-item risk-medium">MEDIUM</div>
+                            
+                            <div class="risk-item">My eQuals API dependency</div>
+                            <div class="risk-item">Fallback to manual sighting; direct university verification pathway</div>
+                            <div class="risk-item risk-medium">MEDIUM</div>
+                            
+                            <div class="risk-item">Union opposition (NTEU)</div>
+                            <div class="risk-item">Position as "dignity in casual work"; transparency advocate; early NTEU consultation</div>
+                            <div class="risk-item risk-medium">MEDIUM</div>
+                            
+                            <div class="risk-item">Privacy breach</div>
+                            <div class="risk-item">Minimise data collection; no credential storage; ISO 27001 roadmap</div>
+                            <div class="risk-item risk-low">LOW</div>
+                        </div>
+                        
+                        <h3 style="margin-top: 20px;">Credential Architecture: "Sighting, Not Storage"</h3>
+                        <div class="card">
+                            <ol>
+                                <li>Academic uploads credential to <strong>My eQuals</strong> (or presents digital transcript)</li>
+                                <li>Platform generates a <strong>time-limited share link</strong> or receives verification token</li>
+                                <li>Platform <strong>views</strong> the credential, records a <strong>cryptographic hash</strong> + timestamp + attestation</li>
+                                <li>Platform <strong>discards</strong> the actual document; stores only: "Credential X verified at Y by Z"</li>
+                                <li>University sees <strong>attestation badge</strong> on profile, can request re-verification anytime</li>
+                                <li>If credential expires or new qualification achieved, academic initiates <strong>re-sighting</strong></li>
+                            </ol>
+                            <p style="margin-top: 8px; font-size: 0.8rem;"><strong>Legal benefit:</strong> Under Privacy Act APP 11, we hold no sensitive information requiring protection. Under NDB scheme, no notifiable data breach risk for credentials.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- SLIDE 9: COMPETITIVE LANDSCAPE -->
+            <div class="slide" aria-label="Slide 9 of 10: Competitive Landscape">
+                <div class="slide-header">
+                    <div>
+                        <div class="slide-title">Competitive Landscape</div>
+                        <div class="slide-subtitle">Direct, Indirect &amp; Aspirational Competitors</div>
+                    </div>
+                    <div class="slide-number">09 / 10</div>
+                </div>
+                
+                <div style="margin-bottom: 20px;">
+                    <h3>Competitive Positioning Map</h3>
+                    <table>
+                        <tr>
+                            <th>Competitor</th>
+                            <th>Type</th>
+                            <th>Strengths</th>
+                            <th>Weaknesses vs. Us</th>
+                            <th>Our Advantage</th>
+                        </tr>
+                        <tr>
+                            <td><strong>nimbus</strong></td>
+                            <td>WFM / Award compliance</td>
+                            <td>Deep award interpretation; scheduling</td>
+                            <td>No external talent pool; not a marketplace</td>
+                            <td>Network effect + cross-institution portability</td>
+                        </tr>
+                        <tr>
+                            <td><strong>TechnologyOne HRP</strong></td>
+                            <td>Enterprise HR/Payroll</td>
+                            <td>Integrated; large university installed base</td>
+                            <td>Enterprise complexity; 12-month implementation; no matching</td>
+                            <td>Agility; 48-hour deployment; convenor-centric</td>
+                        </tr>
+                        <tr>
+                            <td><strong>LinkedIn / Seek</strong></td>
+                            <td>Generalist job marketplaces</td>
+                            <td>Huge network; brand recognition</td>
+                            <td>No academic compliance; no credential verification; no award awareness</td>
+                            <td>Vertical depth; compliance-first; semester-aware</td>
+                        </tr>
+                        <tr>
+                            <td><strong>University internal portals</strong></td>
+                            <td>Single-institution tools</td>
+                            <td>Free; integrated with local systems</td>
+                            <td>Single-institution; no network; poor UX; no compliance engine</td>
+                            <td>Multi-institution network; verified portable credentials</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Labour hire agencies</strong></td>
+                            <td>Traditional staffing</td>
+                            <td>Established relationships; handle compliance</td>
+                            <td>Expensive (15-25% margin); licensing burden; slow; employer liability</td>
+                            <td>Free to convenors; fast; platform model; no employer liability</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Cambridge Dashboard</strong></td>
+                            <td>Purpose-built internal tool</td>
+                            <td>Built for academic casuals</td>
+                            <td>Single institution; no commercial product</td>
+                            <td>Productised; scalable; Australian-focused</td>
+                        </tr>
+                    </table>
+                </div>
+                
+                <div class="grid-2">
+                    <div>
+                        <h3>Moat Analysis</h3>
+                        <div class="card">
+                            <h4>1. Compliance IP Moat</h4>
+                            <p>Award interpretation engines take 12-18 months to build and validate. Once proven at 3+ universities, switching costs rise.</p>
+                        </div>
+                        <div class="card">
+                            <h4>2. Network Effects</h4>
+                            <p>More academics = more attractive to universities. More universities = more opportunities for academics. Credential portability locks in both sides.</p>
+                        </div>
+                        <div class="card">
+                            <h4>3. Data Moat (Anonymised)</h4>
+                            <p>Aggregate data on casual staffing patterns, subject demand, pay rates — valuable for university workforce planning and IR negotiations.</p>
+                        </div>
+                    </div>
+                    <div>
+                        <h3>Threats &amp; Responses</h3>
+                        <div class="card card-warning">
+                            <h4>Threat: nimbus or TechnologyOne adds marketplace</h4>
+                            <p><strong>Response:</strong> Move faster; own the convenor relationship; compliance engine is not their core competency (they optimise for payroll accuracy, not speed-to-fill).</p>
+                        </div>
+                        <div class="card card-warning">
+                            <h4>Threat: University builds internal tool</h4>
+                            <p><strong>Response:</strong> Cross-institution portability is the value prop. A single-university tool cannot replicate network effects. Cambridge Dashboard proves this — excellent but not commercialised.</p>
+                        </div>
+                        <div class="card card-warning">
+                            <h4>Threat: Seek/LinkedIn adds compliance</h4>
+                            <p><strong>Response:</strong> Academic vertical requires deep subject taxonomy, semester calendars, and award-specific logic. Generalists lack incentive to build this. We have 12-18 month head start.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- SLIDE 10: VALIDATION PLAN & NEXT STEPS -->
+            <div class="slide" aria-label="Slide 10 of 10: Validation Plan and Next Steps">
+                <div class="slide-header">
+                    <div>
+                        <div class="slide-title">Validation Plan &amp; Next Steps</div>
+                        <div class="slide-subtitle">From Concept to Evidence</div>
+                    </div>
+                    <div class="slide-number">10 / 10</div>
+                </div>
+                
+                <div class="grid-2">
+                    <div>
+                        <h3>Hypotheses to Validate</h3>
+                        <table>
+                            <tr>
+                                <th>#</th>
+                                <th>Hypothesis</th>
+                                <th>Test</th>
+                                <th>Success Metric</th>
+                            </tr>
+                            <tr>
+                                <td>H1</td>
+                                <td>Course convenors will use a free platform to fill gaps</td>
+                                <td>10 convenor interviews; landing page with waitlist</td>
+                                <td>70%+ say they would use; 50+ waitlist signups</td>
+                            </tr>
+                            <tr>
+                                <td>H2</td>
+                                <td>Casual academics want credential portability</td>
+                                <td>Survey 100 PhD students/postdocs</td>
+                                <td>60%+ rank "credential re-verification" as major pain point</td>
+                            </tr>
+                            <tr>
+                                <td>H3</td>
+                                <td>Universities will pay for compliance tooling</td>
+                                <td>3 CIO/HR Director interviews</td>
+                                <td>2+ express budget willingness for FWO risk reduction</td>
+                            </tr>
+                            <tr>
+                                <td>H4</td>
+                                <td>My eQuals integration is technically feasible</td>
+                                <td>Technical spike with My eQuals API</td>
+                                <td>Successful proof-of-concept verification in &lt;2 days</td>
+                            </tr>
+                            <tr>
+                                <td>H5</td>
+                                <td>Award rate engine can be accurate</td>
+                                <td>Build prototype for USyd EA; test 10 scenarios</td>
+                                <td>100% accuracy vs. manual HR calculation</td>
+                            </tr>
+                        </table>
+                        
+                        <h3 style="margin-top: 24px;">Validation Timeline</h3>
+                        <div class="grid-3">
+                            <div class="card">
+                                <h4>Weeks 1-2</h4>
+                                <p>Convenor interviews (10)</p>
+                                <p>Academic survey (100)</p>
+                                <p>My eQuals API spike</p>
+                            </div>
+                            <div class="card">
+                                <h4>Weeks 3-4</h4>
+                                <p>Rate engine prototype</p>
+                                <p>Legal opinion on labour hire</p>
+                                <p>USyd champion meeting</p>
+                            </div>
+                            <div class="card card-success">
+                                <h4>Weeks 5-6</h4>
+                                <p>Decision gate:</p>
+                                <p><strong>Go / No-Go / Pivot</strong></p>
+                                <p>If go: build MVP for pilot</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        <h3>Key Questions Still to Answer</h3>
+                        <div class="card card-warning">
+                            <ol>
+                                <li>Will USyd HR allow a third-party platform for casual hiring, or will they insist on internal process?</li>
+                                <li>How do we handle universities with different EBs (e.g., USyd vs. UNSW vs. UTS)? Is the engine reusable or bespoke per university?</li>
+                                <li>What is the NTEU's view? Will they support or oppose a platform that makes casual hiring "easier"?</li>
+                                <li>Can we achieve network effects before running out of runway, or is this a 5-year play?</li>
+                                <li>Is the real money in SaaS subscriptions, or in becoming a labour hire provider (despite current intent)?</li>
+                            </ol>
+                        </div>
+                        
+                        <h3 style="margin-top: 20px;">Immediate Actions</h3>
+                        <div class="highlight-box">
+                            <ol style="margin-left: 18px;">
+                                <li><strong>Schedule USyd champion meeting</strong> — course convenor in target faculty</li>
+                                <li><strong>Engage employment lawyer</strong> — formal opinion on labour hire risk in NSW</li>
+                                <li><strong>Contact My eQuals</strong> — API access and partnership discussion</li>
+                                <li><strong>Build interview script</strong> — Jobs-to-be-Done format for convenors</li>
+                                <li><strong>Create landing page</strong> — "Fill your academic gap by Monday" waitlist</li>
+                            </ol>
+                        </div>
+                        
+                        <h3 style="margin-top: 20px;">Go / No-Go Criteria</h3>
+                        <table>
+                            <tr>
+                                <th>Criteria</th>
+                                <th>Go Threshold</th>
+                            </tr>
+                            <tr><td>Convenor willingness</td><td>7/10 interviews = "would use weekly"</td></tr>
+                            <tr><td>Academic signup interest</td><td>100+ waitlist in 2 weeks</td></tr>
+                            <tr><td>University budget validation</td><td>2+ universities confirm $25K+ budget</td></tr>
+                            <tr><td>Legal risk assessment</td><td>Lawyer confirms low labour hire risk</td></tr>
+                            <tr><td>Technical feasibility</td><td>My eQuals API + rate engine POC working</td></tr>
+                        </table>
+                    </div>
+                </div>
+                
+                <div style="margin-top: 24px; text-align: center; padding: 16px; background: var(--light); border-radius: 6px;">
+                    <p style="font-size: 1rem; font-weight: 600; color: var(--primary);">"Life's too short to build something nobody wants." — Ash Maurya</p>
+                    <p style="font-size: 0.85rem; color: var(--text-light); margin-top: 6px;">This validation plan ensures we find evidence before we find engineers.</p>
+                </div>
+            </div>
+            
+            <!-- NAVIGATION -->
+            <div class="navigation">
+                <button class="nav-btn" id="prevBtn" onclick="changeSlide(-1)" aria-label="Previous slide">← Previous</button>
+                <div class="slide-dots" id="slideDots" role="tablist" aria-label="Slide navigation"></div>
+                <button class="nav-btn" id="nextBtn" onclick="changeSlide(1)" aria-label="Next slide">Next →</button>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+        
+        function showSlide(n) {
+            slides.forEach(s => s.classList.remove('active'));
+            slides[n].classList.add('active');
+            document.getElementById('prevBtn').disabled = n === 0;
+            document.getElementById('nextBtn').disabled = n === totalSlides - 1;
+            updateDots();
+        }
+        
+        function changeSlide(n) {
+            currentSlide += n;
+            if (currentSlide < 0) currentSlide = 0;
+            if (currentSlide >= totalSlides) currentSlide = totalSlides - 1;
+            showSlide(currentSlide);
+        }
+        
+        function updateDots() {
+            const dotsContainer = document.getElementById('slideDots');
+            dotsContainer.innerHTML = '';
+            for (let i = 0; i < totalSlides; i++) {
+                const dot = document.createElement('button');
+                dot.className = 'dot' + (i === currentSlide ? ' active' : '');
+                dot.setAttribute('role', 'tab');
+                dot.setAttribute('aria-label', 'Go to slide ' + (i + 1));
+                dot.setAttribute('aria-selected', i === currentSlide ? 'true' : 'false');
+                dot.onclick = () => { currentSlide = i; showSlide(i); };
+                dotsContainer.appendChild(dot);
+            }
+        }
+        
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowLeft') changeSlide(-1);
+            if (e.key === 'ArrowRight') changeSlide(1);
+        });
+        
+        updateDots();
+        showSlide(0);
+    </script>
+</body>
+</html>
